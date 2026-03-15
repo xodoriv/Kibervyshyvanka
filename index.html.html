@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Західно Українська Корея | Cyber-Edition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --bg: #f8f9fa;
+            --text: #1a1a1a;
+            --accent: #d32f2f;
+            --k-blue: #0047a0;
+            --card: #ffffff;
+            --cyber-neon: #00f2ff;
+            --cyber-glow: 0 0 15px rgba(0, 242, 255, 0.6);
+            --header-grad: linear-gradient(135deg, #d32f2f, #0047a0);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0d0d11;
+            --text: #e0e0e0;
+            --accent: #ff0055;
+            --card: #1a1a20;
+            --cyber-neon: #bc13fe;
+            --cyber-glow: 0 0 20px rgba(188, 19, 254, 0.8);
+            --header-grad: linear-gradient(135deg, #1a1a20, #000000);
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            transition: all 0.4s ease;
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--header-grad);
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .theme-toggle {
+            position: absolute; top: 20px; right: 20px; padding: 10px 15px;
+            cursor: pointer; border-radius: 30px; border: 2px solid white;
+            background: rgba(255,255,255,0.1); color: white; font-weight: bold;
+            backdrop-filter: blur(5px); z-index: 10;
+        }
+
+        .container { max-width: 1000px; margin: auto; padding: 20px; }
+
+        .player-box {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* --- КІБЕР-ВИШИВАНКА (Vishivanka.png) --- */
+        .cyber-vyshyvanka {
+            padding: 80px 20px;
+            text-align: center;
+            margin: 40px 0;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid var(--cyber-neon);
+            background-color: #111;
+            background-image: url('Vishivanka.png');
+            background-size: cover;
+            background-position: center;
+            box-shadow: var(--cyber-glow);
+        }
+
+        .cyber-vyshyvanka::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.6); z-index: 1;
+        }
+
+        .cyber-vyshyvanka > * { position: relative; z-index: 2; color: white !important; }
+
+        /* --- НОВІ КНОПКИ ІНТЕРНЕТУ --- */
+        .internet-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .cyber-btn {
+            background: transparent;
+            border: 2px solid var(--cyber-neon);
+            color: var(--text);
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        [data-theme="dark"] .cyber-btn { color: white; }
+
+        .cyber-btn:hover {
+            background: var(--cyber-neon);
+            color: black !important;
+            box-shadow: var(--cyber-glow);
+            transform: scale(1.03);
+        }
+
+        .btn-pay { border-color: #ffde00; }
+        .btn-pay:hover { background: #ffde00; box-shadow: 0 0 15px #ffde00; }
+
+        .btn-free { border-color: #00ff41; }
+        .btn-free:hover { background: #00ff41; box-shadow: 0 0 15px #00ff41; }
+
+        /* Решта стилів */
+        .dictionary-grid, .reviews {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin: 30px 0;
+        }
+        .dict-card, .review-card {
+            background: var(--card); padding: 20px; border-radius: 15px;
+            text-align: center; border: 1px solid var(--accent); transition: 0.3s;
+        }
+        .dict-card:hover { background: var(--accent); color: white; transform: scale(1.05); cursor: pointer; }
+        footer { text-align: center; padding: 50px; opacity: 0.7; }
+        h2 { text-align: center; margin-top: 40px; }
+    </style>
+</head>
+<body data-theme="light">
+
+    <header>
+        <button class="theme-toggle" onclick="toggleTheme()">Змінити режим 🌓</button>
+        <h1>Західно Українська Корея</h1>
+        <p>Кібер-Галичина вітає тебе</p>
+        <div class="player-box">
+            <audio controls style="height: 35px;">
+                <source src="https://online.radio5.com.ua/Radio5_128" type="audio/mpeg">
+            </audio>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section>
+            <h2>Керування Мережею 🌐</h2>
+            <div class="internet-controls">
+                <button class="cyber-btn" onclick="alert('Вітаємо в Мережі! Завантаження пампухів... 99%')">Увійти в Інтернет</button>
+                <button class="cyber-btn" onclick="alert('Ви обрали шлях самітника. Кібер-гори чекають.')">Не входити в Інтернет</button>
+                <button class="cyber-btn btn-pay" onclick="alert('Оплата прийнята! Валюта: 10 віртуальних грибів.')">Оплатити для входу</button>
+                <button class="cyber-btn btn-free" onclick="alert('Сусід побачив код! Безкоштовний доступ активовано. Слава сусідам!')">Для сусідів безкоштовно</button>
+            </div>
+        </section>
+
+        <section class="cyber-vyshyvanka">
+            <h2>Кібер-Вишиванка v3.2</h2>
+            <p>Традиції, що працюють на гігабітній швидкості.</p>
+        </section>
+
+        <section>
+            <h2>Галицько-Корейський Словник 📖</h2>
+            <div class="dictionary-grid">
+                <div class="dict-card" onclick="alert('Йой-Анньон!')"><strong>Йой-Анньон!</strong><br><small>Привітання</small></div>
+                <div class="dict-card" onclick="alert('Баняк-Рамьон')"><strong>Баняк-Рамьон</strong><br><small>Вечеря</small></div>
+                <div class="dict-card" onclick="alert('Коліжанка-Онні')"><strong>Коліжанка-Онні</strong><br><small>Посестра</small></div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Відгуки 💬</h2>
+            <div class="reviews">
+                <div class="review-card">"Борщ із кімчі — це розрив!"<br><strong>— Василь</strong></div>
+                <div class="review-card">"Інтернет для сусідів літає, дякую!"<br><strong>— Кум Степан</strong></div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer><p>© 2026 Західно Українська Корея</p></footer>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const current = body.getAttribute('data-theme');
+            body.setAttribute('data-theme', current === 'light' ? 'dark' : 'light');
+        }
+    </script>
+</body>
+</html>
